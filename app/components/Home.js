@@ -57,7 +57,7 @@ const Home_ = () => {
     }, speed);
 
     return () => clearTimeout(timeout);
-  }, [charIndex, isDeleting]);
+  }, [charIndex, isDeleting, msgIndex]);
 
   useEffect(() => {
     const current = techStacks[techIndex];
@@ -81,7 +81,7 @@ const Home_ = () => {
     }, speed);
 
     return () => clearTimeout(timeout);
-  }, [techChar, techDeleting]);
+  }, [techChar, techDeleting, techIndex]);
 
   return (
     <section className="min-h-screen flex items-center justify-center px-4 sm:px-8 lg:px-16 pt-24 pb-16 relative overflow-hidden">
@@ -144,16 +144,18 @@ const Home_ = () => {
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
-                  <Link href="/About">
-                    <button className="px-8 py-3 bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-bold rounded-lg font-[family-name:var(--font-inter)]">
-                      View My Work
-                    </button>
+                  <Link
+                    href="/About"
+                    className="px-8 py-3 bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-bold rounded-lg font-[family-name:var(--font-inter)]"
+                  >
+                    View My Work
                   </Link>
 
-                  <Link href="/Contact">
-                    <button className="px-8 py-3 border-2 border-cyan-500 text-cyan-400 font-bold rounded-lg font-[family-name:var(--font-inter)]">
-                      Get In Touch
-                    </button>
+                  <Link
+                    href="/Contact"
+                    className="px-8 py-3 border-2 border-cyan-500 text-cyan-400 font-bold rounded-lg font-[family-name:var(--font-inter)]"
+                  >
+                    Get In Touch
                   </Link>
                 </div>
 
@@ -185,10 +187,13 @@ const Home_ = () => {
                 37th Rank Among 786 Participants
               </p>
               <div className="flex justify-center items-center text-center gap-3">
-                <a href="https://devpost.com/software/ecotracker-p05z4d" target="_blank">
-                  <button className="bg-gradient-to-r from-cyan-500 to-blue-500 flex items-center font-semibold rounded-[5px] mt-3 px-4 py-1 cursor-pointer">
-                    View Project <ArrowRight size={20} />
-                  </button>
+                <a
+                  href="https://devpost.com/software/ecotracker-p05z4d"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-gradient-to-r from-cyan-500 to-blue-500 flex items-center font-semibold rounded-[5px] mt-3 px-4 py-1 cursor-pointer"
+                >
+                  View Project <ArrowRight size={20} />
                 </a>
               </div>
             </div>

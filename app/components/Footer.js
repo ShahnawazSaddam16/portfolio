@@ -46,10 +46,10 @@ const socials = [
 export default function Footer() {
   const ref = useRef(null);
   const inView = useInView(ref);
-  const [currentYear, setCurrentYear] = useState(new Date().getFullYear());
+  const [currentYear, setCurrentYear] = useState("");
 
   useEffect(() => {
-    setCurrentYear(new Date().getFullYear());
+    setCurrentYear(String(new Date().getFullYear()));
   }, []);
 
   return (

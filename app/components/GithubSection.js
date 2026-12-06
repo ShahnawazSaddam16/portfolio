@@ -1,11 +1,16 @@
 "use client";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import {GitHubCalendar} from "react-github-calendar";
+import { GitHubCalendar } from "react-github-calendar";
 import { Sparkles } from "lucide-react";
 
 export default function GithubSection() {
   const username = "ShahnawazSaddam16";
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   return (
     <section id="github" className="py-12 px-4 sm:px-6 lg:px-8">
@@ -25,20 +30,33 @@ export default function GithubSection() {
               </h3>
             </div>
 
-            <div className="flex items-center gap-3">
-              <Link href={`https://github.com/${username}`}>
-                <button className="px-3 py-2 rounded-md bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-medium text-sm shadow-md hover:scale-105 transition font-[family-name:var(--font-inter)]">View Profile</button>
-              </Link>
-            </div>
+            <Link
+              href={`https://github.com/${username}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3 py-2 rounded-md bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-medium text-sm shadow-md hover:scale-105 transition font-[family-name:var(--font-inter)]"
+            >
+              View Profile
+            </Link>
           </div>
 
           <div className="overflow-hidden rounded-lg border border-slate-700/30">
-            <div className="p-4 bg-slate-900/80">
-              <GitHubCalendar username={username} />
+            <div className="p-4 bg-slate-900/80 min-h-32">
+              {isMounted ? (
+                <GitHubCalendar username={username} />
+              ) : (
+                <div
+                  aria-label="Loading GitHub contributions"
+                  className="h-32 animate-pulse rounded-lg bg-slate-800/70"
+                />
+              )}
             </div>
           </div>
 
-          <p className="mt-4 text-sm text-gray-300 font-[family-name:var(--font-inter)]">A snapshot of recent activity. Hover or tap days to see contribution counts. Styled to match the portfolio theme.</p>
+          <p className="mt-4 text-sm text-gray-300 font-[family-name:var(--font-inter)]">
+            A snapshot of recent activity. Hover or tap days to see contribution
+            counts. Styled to match the portfolio theme.
+          </p>
         </div>
       </div>
     </section>
