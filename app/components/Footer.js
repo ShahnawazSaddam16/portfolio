@@ -72,6 +72,7 @@ export default function Footer() {
         ref={ref}
         style={{
           position: "relative",
+          zIndex: 10,
           overflow: "hidden",
           background: "linear-gradient(180deg, transparent 0%, rgba(7,21,27,0.6) 100%)",
           borderTop: "1px solid rgba(34,211,238,0.1)",
