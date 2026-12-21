@@ -254,6 +254,7 @@ export default function ProjectDetailPage({ params }) {
       <div
         style={{
           minHeight: "100vh",
+          paddingTop: "85px",
           position: "relative",
           overflow: "hidden",
         }}
