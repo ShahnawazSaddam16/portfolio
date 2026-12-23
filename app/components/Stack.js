@@ -1,188 +1,207 @@
 "use client";
-import React from "react";
-
-// ICONS
-import { FaNodeJs, FaReact, FaPython } from "react-icons/fa";
+import React, { useState } from "react";
+import { FaNodeJs, FaReact, FaPython, FaCss3Alt } from "react-icons/fa";
 import {
   SiHtml5,
   SiTailwindcss,
   SiJavascript,
-  SiExpress,
-  SiMongodb,
-  SiNextdotjs,
   SiTypescript,
-  SiDocker,
-  SiNginx,
-  SiGithub,
-  SiMysql,
+  SiNextdotjs,
+  SiExpo,
+  SiExpress,
   SiScikitlearn,
   SiC,
   SiCplusplus,
   SiNumpy,
   SiPandas,
-  SiCss3,
+  SiDocker,
+  SiNginx,
+  SiGithub,
+  SiMongodb,
+  SiMysql,
 } from "react-icons/si";
 
-// Swiper
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Pagination } from "swiper/modules";
-
-import "swiper/css";
-import "swiper/css/pagination";
-import { icons } from "lucide-react";
-
-// ================= DATA =================
-const skillsData = [
+const categories = [
   {
     title: "Frontend",
-    skills: [
-      { name: "HTML", icon: <SiHtml5 className="text-orange-500" /> },
-      { name: "CSS", icon: <SiCss3 className="text-blue-500" /> },
-      { name: "Tailwind", icon: <SiTailwindcss className="text-cyan-400" /> },
-      { name: "JavaScript", icon: <SiJavascript className="text-yellow-400" /> },
-      { name: "TypeScript", icon: <SiTypescript className="text-blue-600" /> },
-      { name: "React", icon: <FaReact className="text-cyan-500" /> },
-      { name: "Next.js", icon: <SiNextdotjs className="text-black dark:text-white" /> },
-      { name: "ReactNative", icon: <FaReact className="text-blue-400" /> },
+    text: "Interfaces for the web and mobile",
+    groups: [
+      {
+        label: "Website",
+        wide: true,
+        skills: [
+          { name: "Next.js", Icon: SiNextdotjs, color: "#ffffff" },
+          { name: "React", Icon: FaReact, color: "#22d3ee" },
+          { name: "TypeScript", Icon: SiTypescript, color: "#3b82f6" },
+          { name: "JavaScript", Icon: SiJavascript, color: "#facc15" },
+          { name: "Tailwind", Icon: SiTailwindcss, color: "#38bdf8" },
+          { name: "HTML", Icon: SiHtml5, color: "#f97316" },
+          { name: "CSS", Icon: FaCss3Alt, color: "#60a5fa" },
+        ],
+      },
+      {
+        label: "Mobile app",
+        skills: [
+          { name: "React Native", Icon: FaReact, color: "#a78bfa" },
+          { name: "Expo", Icon: SiExpo, color: "#ffffff" },
+          { name: "NativeWind", Icon: SiTailwindcss, color: "#38bdf8" },
+        ],
+      },
     ],
   },
   {
     title: "Backend",
-    skills: [
-      { name: "Node.js", icon: <FaNodeJs className="text-green-600" /> },
-      { name: "Express", icon: <SiExpress className="text-gray-300" /> },
-      { name: "Python", icon: <FaPython className="text-yellow-400" /> },
-      { name: "SciketLearn", icon: <SiScikitlearn className="text-orange-500" /> },
-      { name: "Language", icon: <SiC className="text-blue-500" /> },
-      { name: "Language", icon: <SiCplusplus className="text-blue-700" /> },
-      { name: "NumPy", icon: <SiNumpy className="text-blue-800" /> },
-      { name: "Pandas", icon: <SiPandas className="text-sky-500" /> },
+    text: "APIs, programming and data tools",
+    groups: [
+      {
+        label: "Server",
+        skills: [
+          { name: "Node.js", Icon: FaNodeJs, color: "#22c55e" },
+          { name: "Express", Icon: SiExpress, color: "#e5e7eb" },
+        ],
+      },
+      {
+        label: "Languages and data",
+        wide: true,
+        skills: [
+          { name: "Python", Icon: FaPython, color: "#facc15" },
+          { name: "C", Icon: SiC, color: "#60a5fa" },
+          { name: "C++", Icon: SiCplusplus, color: "#3b82f6" },
+          { name: "Scikit-learn", Icon: SiScikitlearn, color: "#f97316" },
+          { name: "NumPy", Icon: SiNumpy, color: "#60a5fa" },
+          { name: "Pandas", Icon: SiPandas, color: "#a5b4fc" },
+        ],
+      },
     ],
   },
   {
     title: "DevOps",
-    skills: [
-      { name: "Docker", icon: <SiDocker className="text-sky-500" /> },
-      { name: "Nginx", icon: <SiNginx className="text-green-600" /> },
-      { name: "GitHub", icon: <SiGithub className="text-black dark:text-white" /> },
+    text: "Shipping and running applications",
+    groups: [
+      {
+        label: "Deployment and version control",
+        skills: [
+          { name: "Docker", Icon: SiDocker, color: "#38bdf8" },
+          { name: "Nginx", Icon: SiNginx, color: "#22c55e" },
+          { name: "GitHub", Icon: SiGithub, color: "#ffffff" },
+        ],
+      },
     ],
   },
   {
     title: "Database",
-    skills: [
-      { name: "MongoDB", icon: <SiMongodb className="text-green-500" /> },
-      { name: "MySQL", icon: <SiMysql className="text-blue-600" /> },
+    text: "Storing and querying data",
+    groups: [
+      {
+        label: "Databases",
+        skills: [
+          { name: "MongoDB", Icon: SiMongodb, color: "#22c55e" },
+          { name: "MySQL", Icon: SiMysql, color: "#60a5fa" },
+        ],
+      },
     ],
   },
 ];
 
-// ================= COMPONENT =================
 const Skills = () => {
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+
   return (
-    <section id="skills" className="py-20 px-5 max-w-7xl mx-auto">
+    <section id="skills" className="py-20 px-5 max-w-5xl mx-auto">
       <style>{`
-        @keyframes float {
-          0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(-12px); }
-        }
-        @keyframes glow {
-          0%, 100% { box-shadow: 0 0 20px rgba(34, 211, 238, 0.2); }
-          50% { box-shadow: 0 0 50px rgba(34, 211, 238, 0.5); }
-        }
-        @keyframes slideInUp {
-          from { opacity: 0; transform: translateY(30px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-        .skill-card {
-          animation: slideInUp 0.6s ease-out forwards;
-          transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
-          transform-style: preserve-3d;
-        }
-        .skill-card:hover {
-          transform: rotateX(8deg) rotateY(-8deg) translateZ(20px);
-          box-shadow: 0 20px 60px rgba(34, 211, 238, 0.3);
-        }
-        .skill-item {
-          animation: float 3s ease-in-out infinite;
-          transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1);
-          transform-style: preserve-3d;
-        }
-        .skill-item:hover {
-          transform: translateZ(15px) rotateX(5deg) rotateY(5deg);
-          box-shadow: 0 10px 30px rgba(34, 211, 238, 0.4);
-        }
+        @keyframes skProgress { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+        @keyframes skIn { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: translateY(0) } }
+        .sk-progress { transform-origin: left; animation: skProgress 5s linear forwards }
+        .sk-in { animation: skIn .6s cubic-bezier(.22,1,.36,1) both }
+        @media (prefers-reduced-motion: reduce) { .sk-progress, .sk-in { animation: none } }
       `}</style>
 
-      <div className="text-center mb-16">
-        <h1 className="text-5xl sm:text-6xl font-bold bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent mb-4 font-[family-name:var(--font-manrope)]">
-          💼 Tech Stack
-        </h1>
-        <p className="text-gray-400 text-lg max-w-2xl mx-auto font-[family-name:var(--font-inter)]">
-          Technologies and tools I specialize in for building scalable solutions
+      <div className="text-center mb-10">
+        <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight text-white font-[family-name:var(--font-poppins)]">
+          Tech Stack
+        </h2>
+        <p className="mt-3 text-gray-400 text-sm sm:text-base font-[family-name:var(--font-inter)]">
+          Technologies and tools I use to build scalable solutions
         </p>
       </div>
 
-      <div className="hidden md:grid md:grid-cols-2 gap-8">
-        {skillsData.map((category, idx) => (
-          <SkillCard key={idx} category={category} idx={idx} />
-        ))}
-      </div>
-
-      <div className="md:hidden">
-        <Swiper
-          modules={[Pagination]}
-          pagination={{ clickable: true }}
-          spaceBetween={20}
-          slidesPerView={1}
-        >
-          {skillsData.map((category, idx) => (
-            <SwiperSlide key={idx}>
-              <SkillCard category={category} idx={idx} />
-            </SwiperSlide>
+      <div
+        onPointerEnter={(e) => e.pointerType === "mouse" && setPaused(true)}
+        onPointerLeave={() => setPaused(false)}
+        className="rounded-3xl border border-white/10 bg-slate-900/60 backdrop-blur-xl p-4 sm:p-8"
+      >
+        <div className="grid grid-cols-4 gap-2 sm:gap-4">
+          {categories.map((category, i) => (
+            <button
+              key={category.title}
+              type="button"
+              onClick={() => setActive(i)}
+              aria-pressed={active === i}
+              className={`pt-1 text-left text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+                active === i ? "text-white" : "text-gray-500 hover:text-gray-300"
+              }`}
+            >
+              <span className="block h-0.5 mb-3 rounded-full bg-white/10 overflow-hidden">
+                {active === i && (
+                  <span
+                    className="sk-progress block h-full bg-cyan-400"
+                    style={{ animationPlayState: paused ? "paused" : "running" }}
+                    onAnimationEnd={() => setActive((i + 1) % categories.length)}
+                  />
+                )}
+              </span>
+              {category.title}
+            </button>
           ))}
-        </Swiper>
+        </div>
+
+        <div className="grid mt-8">
+          {categories.map((category, i) => (
+            <div
+              key={category.title}
+              className={`[grid-area:1/1] min-w-0 ${active === i ? "visible" : "invisible"}`}
+            >
+              <p className={`mb-5 text-sm text-gray-400 ${active === i ? "sk-in" : ""}`}>
+                {category.text}
+              </p>
+              <div className={`grid gap-4 ${category.groups.length > 1 ? "md:grid-cols-5" : ""}`}>
+                {category.groups.map((group, g) => (
+                  <div
+                    key={group.label}
+                    className={`rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:p-5 ${
+                      category.groups.length > 1 ? (group.wide ? "md:col-span-3" : "md:col-span-2") : ""
+                    } ${active === i ? "sk-in" : ""}`}
+                    style={{ animationDelay: `${g * 0.12}s` }}
+                  >
+                    <h3 className="mb-4 text-sm font-semibold text-cyan-300 font-[family-name:var(--font-poppins)]">
+                      {group.label}
+                    </h3>
+                    <ul className="flex flex-wrap gap-2 sm:gap-3">
+                      {group.skills.map(({ name, Icon, color }, s) => (
+                        <li
+                          key={name}
+                          className={active === i ? "sk-in" : ""}
+                          style={{ animationDelay: `${0.15 + g * 0.12 + s * 0.05}s` }}
+                        >
+                          <div className="flex items-center gap-2 rounded-full border border-white/10 bg-slate-950/60 px-3 py-2 sm:px-4 transition duration-300 hover:-translate-y-0.5 hover:border-cyan-400/50">
+                            <Icon className="text-lg shrink-0" style={{ color }} aria-hidden="true" />
+                            <span className="text-xs sm:text-sm text-gray-200 font-[family-name:var(--font-inter)]">
+                              {name}
+                            </span>
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
 };
-
-const SkillCard = ({ category, idx }) => (
-  <div
-    className="skill-card p-8 rounded-2xl bg-gradient-to-br from-slate-800/80 to-slate-900/80 backdrop-blur-xl border border-cyan-500/30 hover:border-cyan-500/60 group overflow-hidden"
-    style={{ animationDelay: `${idx * 0.1}s` }}
-  >
-    <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/5 to-blue-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
-    <div className="relative z-10">
-      <div className="flex justify-between items-center mb-6">
-        <h2 className="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent font-[family-name:var(--font-poppins)]">
-          {category.title}
-        </h2>
-        <span className="text-xs text-cyan-400/60 font-semibold font-[family-name:var(--font-jetbrains-mono)]">
-          {category.skills.length} SKILLS
-        </span>
-      </div>
-
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        {category.skills.map((skill, i) => (
-          <div
-            key={i}
-            className="skill-item p-4 rounded-xl bg-slate-900/60 border border-blue-500/30 hover:border-cyan-400/60 flex flex-col items-center gap-2 group/item font-[family-name:var(--font-inter)]"
-            style={{ animationDelay: `${i * 0.05}s` }}
-          >
-            <div className="text-3xl group-hover/item:scale-110 transition-all duration-300">
-              {skill.icon}
-            </div>
-            <p className="font-semibold text-xs text-gray-300 group-hover/item:text-cyan-300 transition-colors text-center">
-              {skill.name}
-            </p>
-          </div>
-        ))}
-      </div>
-    </div>
-
-    <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-cyan-500/0 via-blue-500/0 to-purple-500/0 group-hover:from-cyan-500/20 group-hover:via-blue-500/20 group-hover:to-purple-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-  </div>
-);
 
 export default Skills;
