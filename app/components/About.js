@@ -15,8 +15,7 @@ const items = [
   { date: "August 2026", title: "Building systems", desc: "Moved from single features to designing and building complete systems.", tags: ["System design", "Architecture"] },
   { date: "September 2026", title: "Social media app", desc: "Built a social media application, bringing frontend and backend together.", tags: ["Social app", "Full stack"] },
   { date: "Now", title: "Discovering agentic AI", desc: "Exploring agents that plan, use tools and complete multi-step tasks.", tags: ["Agents", "Tool use"] },
-  { date: "Next", title: "ML audio research", desc: "Building an end-to-end ML audio pipeline for speaker diarization and publishing original research.", tags: ["Speaker diarization", "Research"] },
-];
+  { date: "Next", title: "Creating AI Agents", desc: "Building AI agents that plan tasks, use tools and complete multi-step workflows with little manual input.", tags: ["AI agents", "Automation"] },];
 
 const center = (box, child) => {
   if (!box || !child) return;
