@@ -3,34 +3,44 @@ import Footer from "./components/Footer";
 import BgAnimations from "./components/BgAnimations";
 import Navbar from "./components/Navbar";
 
+const title = "Shahnawaz Saddam Butt | Full Stack & AI Developer";
+const description =
+  "Freelance Full Stack Developer building web and mobile apps with Next.js, React Native and Node.js, plus RAG systems, now exploring agentic AI.";
+
 export const metadata = {
-  title: "Shahnawaz Saddam Butt | Full Stack Developer",
-  description:
-    "Shahnawaz Saddam Butt is a passionate Full Stack Developer skilled in Python, JavaScript, and web technologies, currently learning C. Explore my portfolio, projects, and journey in web development.",
+  metadataBase: new URL("https://shahnawaz.buttnetworks.com"),
+  title,
+  description,
   keywords: [
     "Shahnawaz Saddam Butt",
-    "Full Stack Developer",
-    "Python Developer",
-    "Learning C",
-    "JavaScript",
-    "Web Developer Portfolio",
+    "Freelance Full Stack Developer",
+    "Freelance Web Developer",
+    "AI Developer",
+    "RAG Developer",
+    "Retrieval-Augmented Generation",
+    "Agentic AI",
+    "AI Agents",
     "Next.js Developer",
+    "React Developer",
+    "React Native Developer",
+    "Node.js Developer",
     "MERN Stack Developer",
+    "Python Developer",
+    "Butt Networks",
   ],
   authors: [{ name: "Shahnawaz Saddam Butt" }],
   creator: "Shahnawaz Saddam Butt",
   openGraph: {
-    title: "Shahnawaz Saddam Butt | Full Stack Developer",
-    description:
-      "Portfolio of Shahnawaz Saddam Butt, a Full Stack Developer with skills in Python, JavaScript, and currently learning C.",
-    url: "https://yourdomain.com", // replace with your actual domain
+    title,
+    description,
+    url: "https://shahnawaz.buttnetworks.com",
     siteName: "Shahnawaz Saddam Butt",
     images: [
       {
-        url: "/butt.png", // logo or profile image
+        url: "/butt.png",
         width: 800,
         height: 600,
-        alt: "Shahnawaz Saddam Butt - Full Stack Developer",
+        alt: "Shahnawaz Saddam Butt - Full Stack and AI Developer",
       },
     ],
     locale: "en_US",
@@ -38,11 +48,9 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Shahnawaz Saddam Butt | Full Stack Developer",
-    description:
-      "Hi, I'm Shahnawaz Saddam Butt. A Full Stack Developer skilled in Python, JavaScript, and learning C.",
+    title,
+    description,
     images: ["/butt.png"],
-    creator: "@your_twitter_handle",
   },
   icons: {
     icon: "/butt.png",
