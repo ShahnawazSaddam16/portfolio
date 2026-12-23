@@ -273,8 +273,7 @@ function ProjectCard({ project, index }) {
         display: "flex",
         flexDirection: "column",
         width: "100%",
-        height: "895px",
-        alignSelf: "flex-start",
+        flex: 1,
       }}
     >
       <div
@@ -287,21 +286,30 @@ function ProjectCard({ project, index }) {
         }}
       />
 
-      <div style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column" }}>
+      <div style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", flex: 1 }}>
         <div style={{ position: "relative" }}>
           <Swiper
             modules={[Pagination, EffectFade]}
             slidesPerView={1}
             effect="fade"
+            fadeEffect={{ crossFade: true }}
             pagination={{ clickable: true }}
             loop={images.length > 1}
-            style={{ width: "100%", height: "240px" }}
+            style={{ width: "100%" }}
           >
             {images.map((img, i) => (
               <SwiperSlide key={i}>
-                <div style={{ position: "relative", width: "100%", height: "240px", background: useContainImage ? "#000" : "transparent" }}>
-                  <Image src={img} alt={project.Heading} fill style={{ objectFit: useContainImage ? "contain" : "cover" }} />
-                  <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(7,21,27,0.96))" }} />
+                <div className={useContainImage ? "project-media project-media-app" : "project-media"}>
+                  <Image
+                    src={img}
+                    alt={project.Heading}
+                    fill
+                    sizes="(max-width: 1023px) 100vw, 600px"
+                    style={{ objectFit: "contain" }}
+                  />
+                  {useContainImage && (
+                    <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(7,21,27,0.96))" }} />
+                  )}
                 </div>
               </SwiperSlide>
             ))}
@@ -330,7 +338,7 @@ function ProjectCard({ project, index }) {
           </div>
         </div>
 
-        <div style={{ padding: "26px", display: "flex", flexDirection: "column" }}>
+        <div style={{ padding: "26px", display: "flex", flexDirection: "column", flex: 1 }}>
           <div style={{ display: "flex", justifyContent: "space-between", gap: "12px", marginBottom: "12px", alignItems: "center" }}>
             <div>
               <h2
@@ -404,7 +412,7 @@ function ProjectCard({ project, index }) {
             ))}
           </div>
 
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", marginTop: "4px" }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", marginTop: "auto" }}>
             <a
               href={project.demoLink}
               target="_blank"
@@ -492,8 +500,10 @@ export default function Projects({ limit = 10, single = false }) {
         .projects-swiper .swiper-button-prev::after { font-size: 14px; font-weight: 900; }
         .projects-swiper .swiper-pagination-bullet { background: rgba(103,232,249,0.4); opacity: 1; }
         .projects-swiper .swiper-pagination-bullet-active { background: #67e8f9; transform: scale(1.3); }
-        .projects-swiper .swiper-wrapper { align-items: flex-start !important; }
-        .projects-swiper .swiper-slide { height: auto !important; align-self: flex-start !important; display: block !important; }
+        .projects-swiper > .swiper-wrapper { align-items: stretch; }
+        .projects-swiper > .swiper-wrapper > .swiper-slide { height: auto; display: flex; }
+        .project-media { position: relative; width: 100%; aspect-ratio: 16 / 10; background: #000; }
+        .project-media-app { min-height: 240px; }
         @keyframes pulseLine {
           0%, 100% { opacity: .5; transform: scaleX(.9); }
           50% { opacity: 1; transform: scaleX(1); }
@@ -549,7 +559,7 @@ export default function Projects({ limit = 10, single = false }) {
           </div>
         </div>
 
-        <div style={{ position: "relative", zIndex: 1 }}>
+        <div style={{ position: "relative", zIndex: 1, maxWidth: "1200px", margin: "0 auto" }}>
           <Swiper
             className="projects-swiper"
             modules={[Navigation, Pagination]}
@@ -558,8 +568,7 @@ export default function Projects({ limit = 10, single = false }) {
             pagination={{ clickable: true }}
             breakpoints={{
               0: { slidesPerView: 1 },
-              768: { slidesPerView: 2 },
-              1280: { slidesPerView: 3 },
+              1024: { slidesPerView: 2 },
             }}
             style={{ paddingBottom: "60px" }}
           >

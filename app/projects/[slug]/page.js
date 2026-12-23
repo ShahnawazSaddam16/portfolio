@@ -357,20 +357,22 @@ export default function ProjectDetailPage({ params }) {
                   modules={[Navigation, Pagination, EffectFade, Autoplay]}
                   slidesPerView={1}
                   effect="fade"
+                  fadeEffect={{ crossFade: true }}
                   navigation
                   pagination={{ clickable: true }}
                   autoplay={{ delay: 3500, disableOnInteraction: true }}
                   loop={images.length > 1}
-                  style={{ width: "100%", aspectRatio: "16/9" }}
+                  style={{ width: "100%", aspectRatio: useContainImage ? "16/9" : "16/10" }}
                 >
                   {images.map((img, i) => (
                     <SwiperSlide key={i}>
-                      <div style={{ position: "relative", width: "100%", aspectRatio: "16/9", background: useContainImage ? "#000" : "rgba(7,21,27,1)" }}>
+                      <div style={{ position: "relative", width: "100%", aspectRatio: useContainImage ? "16/9" : "16/10", background: "#000" }}>
                         <Image
                           src={img}
                           alt={`${project.Heading} screenshot ${i + 1}`}
                           fill
-                          style={{ objectFit: useContainImage ? "contain" : "cover" }}
+                          sizes="(max-width: 1023px) 100vw, 750px"
+                          style={{ objectFit: "contain" }}
                           priority={i === 0}
                         />
                       </div>
