@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Github, Copy, Mail, Send } from "lucide-react";
+import { Github, Copy, Mail, Send, ExternalLink } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Navbar from "./Navbar";
 
@@ -109,14 +109,14 @@ const Contact = () => {
 
           {/* Contact Icons */}
           <motion.div
-            className="flex gap-6 mb-12"
+            className="flex flex-wrap gap-6 mb-12"
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
             <motion.button
               onClick={() => handleCopy("shahnawazsaddamb@gmail.com")}
-              className="flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-br from-slate-800/80 to-slate-900/80 backdrop-blur-xl border border-cyan-500/30 hover:border-cyan-500/60 transition-all duration-300 group"
+              className="flex items-center justify-center w-12 h-12 rounded-full bg-[#07151b] border border-cyan-500/30 hover:border-cyan-400 hover:bg-cyan-500/10 transition-all duration-300 group"
               whileHover={{ scale: 1.1, rotate: 5 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -127,11 +127,23 @@ const Contact = () => {
               href="https://github.com/ShahanwazSaddam144"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-br from-slate-800/80 to-slate-900/80 backdrop-blur-xl border border-purple-500/30 hover:border-purple-500/60 transition-all duration-300 group"
+              className="flex items-center justify-center w-12 h-12 rounded-full bg-[#07151b] border border-cyan-500/30 hover:border-cyan-400 hover:bg-cyan-500/10 transition-all duration-300 group"
               whileHover={{ scale: 1.1, rotate: -5 }}
               whileTap={{ scale: 0.95 }}
             >
-              <Github className="w-6 h-6 text-purple-400 group-hover:text-purple-300 transition-colors" />
+              <Github className="w-6 h-6 text-cyan-400 group-hover:text-cyan-300 transition-colors" />
+            </motion.a>
+
+            <motion.a
+              href="https://client-portal.buttnetworks.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-2 h-12 px-6 rounded-full bg-gradient-to-r from-cyan-500 to-indigo-500 text-white text-sm font-bold"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              Client Portal
+              <ExternalLink className="w-4 h-4" />
             </motion.a>
           </motion.div>
 
@@ -159,8 +171,8 @@ const Contact = () => {
                 onClick={() => setFormData({ ...formData, service })}
                 className={`p-4 rounded-xl border transition-all duration-300 transform hover:scale-105 ${
                   formData.service === service
-                    ? "border-cyan-400 bg-cyan-500/20 text-cyan-300 shadow-lg shadow-cyan-500/30"
-                    : "border-gray-600 bg-slate-800/50 text-gray-300 hover:border-cyan-400/50"
+                    ? "border-transparent bg-gradient-to-r from-cyan-500 to-indigo-500 text-white font-bold shadow-lg shadow-cyan-500/30"
+                    : "border-cyan-500/20 bg-[#07151b] text-cyan-100 hover:border-cyan-400/60 hover:bg-cyan-500/10"
                 }`}
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
@@ -301,7 +313,7 @@ const Contact = () => {
               className={`w-full px-6 py-3 rounded-lg text-white font-bold cursor-pointer transition-all duration-300 focus:outline-none flex items-center justify-center gap-2 group ${
                 isSubmitting
                   ? "bg-gray-600 cursor-not-allowed opacity-50"
-                  : "bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-600 hover:from-cyan-400 hover:via-blue-400 hover:to-purple-500"
+                  : "bg-gradient-to-r from-cyan-500 to-indigo-500 hover:from-cyan-400 hover:to-indigo-400"
               }`}
             >
               {isSubmitting ? (
