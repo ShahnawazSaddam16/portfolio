@@ -14,7 +14,9 @@ import Feedback from './components/Feedback';
 export default function Home() {
   return (
     <>
-    <Home_ />
+    <div className="mt-10">
+      <Home_ />
+    </div>
     <GithubSection />
     <Stack />
     <About />
