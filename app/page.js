@@ -10,6 +10,7 @@ import Contact from './components/Contact';
 import BgAnimations from './components/BgAnimations';
 import Chatbot from './components/Chatbot';
 import Feedback from './components/Feedback';
+import QuickFacts from './components/QuickFacts';
 
 export default function Home() {
   return (
@@ -20,6 +21,7 @@ export default function Home() {
     <GithubSection />
     <Stack />
     <About />
+    <QuickFacts />
     <Chatbot />
     <Feedback />
     <Projects />
